@@ -1,25 +1,7 @@
-import streamlit as st
 import pandas as pd
-from scipy.stats import ttest_ind, f_oneway, chi2_contingency
+import streamlit as st
 
-# Load CSV data into a pandas DataFrame
-def load_data(file_path):
-    return pd.read_csv(file_path)
-
-# Function to perform t-test
-def perform_t_test(group1_data, group2_data):
-    t_statistic, p_value = ttest_ind(group1_data, group2_data)
-    return t_statistic, p_value
-
-# Function to perform ANOVA
-def perform_anova(groups_data):
-    f_statistic, p_value = f_oneway(*groups_data)
-    return f_statistic, p_value
-
-# Function to perform chi-square test
-def perform_chi_square(data):
-    chi2_statistic, p_value, dof, expected = chi2_contingency(data)
-    return chi2_statistic, p_value
+from stats_tests import load_data, perform_t_test, perform_anova, perform_chi_square
 
 # Main Streamlit app code
 st.title("Inferential Statistics Comparison")

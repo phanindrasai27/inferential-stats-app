@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Tests for the three statistical tests and the CSV loader, run by CI on every
+  push and pull request.
+- Contributor guide, issue template, pull request template and this changelog.
+- Weekly dependency update pull requests for pip and GitHub Actions.
+
+### Fixed
+
+- `requirements.txt` pinned `scipy==1.7.1`, a version that does not exist, so
+  the documented install failed. The dependencies are now pinned to versions
+  that install together on Python 3.10.
+- Removed the `pip==23.2.1` pin from `requirements.txt`; the install step
+  upgrades pip instead of pinning the installer itself.
+
+### Changed
+
+- The statistical functions moved from `app.py` into `stats_tests.py` so they
+  can be tested without Streamlit. Their behaviour is unchanged.
