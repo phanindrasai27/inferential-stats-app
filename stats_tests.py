@@ -25,6 +25,19 @@ def perform_anova(groups_data):
     return f_statistic, p_value
 
 
+def anova_by_group(data, group_column, outcome_column):
+    """One-way ANOVA for one numeric outcome across the values of a group column.
+
+    Returns the F statistic, the p value, and the mean of the outcome in each
+    group as (group name, mean) pairs in the order the groups appear.
+    """
+    groups = [(str(name), frame[outcome_column].dropna())
+              for name, frame in data.groupby(group_column, sort=True)]
+    f_statistic, p_value = perform_anova([values for _, values in groups])
+    means = [(name, float(values.mean())) for name, values in groups]
+    return f_statistic, p_value, means
+
+
 def perform_chi_square(data):
     """Chi-square test of independence on a contingency table.
 

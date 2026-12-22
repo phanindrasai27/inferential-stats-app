@@ -1,7 +1,8 @@
 import pandas as pd
 import pytest
+from streamlit.testing.v1 import AppTest
 
-from stats_tests import load_data, perform_t_test, perform_anova, perform_chi_square
+from stats_tests import load_data, perform_t_test, anova_by_group, perform_anova, perform_chi_square
 
 
 def test_t_test_finds_a_difference_between_separated_groups():
@@ -53,3 +54,32 @@ def test_load_data_reads_a_csv(tmp_path):
     assert list(data.columns) == ["group", "score"]
     assert len(data) == 3
     assert data["score"].sum() == 6
+
+
+def test_anova_by_group_reports_the_mean_of_each_group():
+    data = pd.DataFrame({"group": ["A", "A", "A", "B", "B", "B"],
+                         "score": [10, 11, 12, 100, 101, 102]})
+    f_statistic, p_value, means = anova_by_group(data, "group", "score")
+    assert dict(means) == {"A": 11.0, "B": 101.0}
+    assert f_statistic > 0
+    assert p_value < 0.01
+
+
+def test_anova_by_group_ignores_the_other_columns():
+    data = pd.DataFrame({"group": ["A", "A", "B", "B"],
+                         "score": [1, 2, 3, 4],
+                         "other": [50, 60, 70, 80]})
+    _, _, means = anova_by_group(data, "group", "score")
+    assert dict(means) == {"A": 1.5, "B": 3.5}
+
+
+def test_anova_by_group_keeps_group_labels_as_text():
+    data = pd.DataFrame({"group": [1, 1, 2, 2], "score": [1.0, 3.0, 10.0, 12.0]})
+    _, _, means = anova_by_group(data, "group", "score")
+    assert dict(means) == {"1": 2.0, "2": 11.0}
+
+
+def test_page_renders_without_an_upload():
+    app = AppTest.from_file("app.py").run()
+    assert not app.exception
+    assert any("Inferential Statistics Comparison" in title.value for title in app.title)

@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from stats_tests import load_data, perform_t_test, perform_anova, perform_chi_square
+from stats_tests import load_data, perform_t_test, anova_by_group, perform_chi_square
 
 # Main Streamlit app code
 st.title("Inferential Statistics Comparison")
@@ -45,15 +45,12 @@ if uploaded_file is not None:
     # Similar sections for ANOVA and Chi-Square tests
 
     elif selected_test == "One-way ANOVA":
-        st.write("Select a column for grouping:")
         group_column = st.selectbox("Select a column for grouping", data.columns)
+        outcome_options = [column for column in data.columns if column != group_column]
+        outcome_column = st.selectbox("Select a numeric column to compare", outcome_options)
 
-        selected_columns = st.multiselect("Select columns for comparison", data.columns)
-
-        if group_column and selected_columns:
-            groups_data = [group_data for _, group_data in data.groupby(group_column)[selected_columns[0]]]
-
-            f_statistic, p_value = perform_anova(groups_data)
+        if group_column and outcome_column:
+            f_statistic, p_value, means = anova_by_group(data, group_column, outcome_column)
 
             st.write("ANOVA Results:")
             st.write("F-Statistic:", f_statistic)
@@ -61,8 +58,8 @@ if uploaded_file is not None:
 
             if p_value < 0.05:
                 st.write("P-value suggests a significant difference between groups.")
-                for i, column in enumerate(selected_columns):
-                    st.write("Mean of", column, "for group", data[group_column].unique()[i], ":", data[column].mean())
+                for name, mean in means:
+                    st.write("Mean of", outcome_column, "for group", name, ":", mean)
                 st.write("Conclusion: There is a significant difference between at least one pair of groups.")
             else:
                 st.write("P-value suggests no significant difference between groups.")

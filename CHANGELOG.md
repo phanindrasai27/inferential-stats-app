@@ -8,8 +8,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
-- Tests for the three statistical tests and the CSV loader, run by CI on every
-  push and pull request.
+- Tests for the three statistical tests, the ANOVA group means and the CSV
+  loader, run by CI on pushes to `main` and on pull requests.
 - Contributor guide, issue template, pull request template and this changelog.
 - Weekly dependency update pull requests for pip and GitHub Actions.
 
@@ -26,4 +26,11 @@ All notable changes to this project are recorded here. The format follows
 ### Changed
 
 - The statistical functions moved from `app.py` into `stats_tests.py` so they
-  can be tested without Streamlit. Their behaviour is unchanged.
+  can be tested without Streamlit.
+
+### Fixed
+
+- The ANOVA tab accepted several outcome columns, tested only the first, and
+  then printed whole-column means labelled as group means; with three columns
+  and two groups it also crashed. It now takes one grouping column and one
+  outcome column, and reports the mean of that outcome within each group.

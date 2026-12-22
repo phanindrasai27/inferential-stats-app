@@ -7,7 +7,7 @@ test code yourself.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10, the version the app and its tests were run on
 
 ## Setup
 
@@ -24,10 +24,12 @@ Streamlit prints a local address (by default http://localhost:8501).
    row.
 2. Pick a test:
    - **Independent Samples t-test** - pick two numeric columns. The page shows
-     the t statistic, the p value, both means, and whether the difference looks
-     significant.
-   - **One-way ANOVA** - pick a grouping column and one numeric column. The
-     page shows the F statistic and p value.
+     the t statistic and the p value, and when the result is significant it
+     also shows the mean of each column.
+   - **One-way ANOVA** - pick a grouping column and then one numeric column to
+     compare across those groups. The page shows the F statistic, the p value,
+     and, when the result is significant, the mean of the chosen column within
+     each group.
    - **Chi-Square Test** - pick two categorical columns. The page builds the
      contingency table, then shows the chi-square statistic and p value.
 3. Read the result on the page. Nothing is written back to your file.
@@ -42,7 +44,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q
 ```
 
-CI runs the same command on Python 3.10 for every push and pull request.
+CI runs the same command on Python 3.10 for pushes to `main` and for pull requests.
 
 ## Layout
 
