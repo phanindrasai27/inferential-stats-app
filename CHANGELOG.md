@@ -15,9 +15,11 @@ All notable changes to this project are recorded here. The format follows
 
 ### Fixed
 
-- `requirements.txt` pinned `scipy==1.7.1`, a version that does not exist, so
-  the documented install failed. The dependencies are now pinned to versions
-  that install together on Python 3.10.
+- `requirements.txt` pinned `scipy==1.7.1`. That release exists, but it
+  declares `Requires-Python >=3.7,<3.10` and ships no wheel for Python 3.10,
+  so the documented install could not succeed on the Python 3.10 environment
+  the app is used with (https://pypi.org/project/scipy/1.7.1/). The
+  dependencies are now pinned to versions that install together on Python 3.10.
 - Removed the `pip==23.2.1` pin from `requirements.txt`; the install step
   upgrades pip instead of pinning the installer itself.
 
