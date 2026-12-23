@@ -1,7 +1,10 @@
+import io
+
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from app import render
 from stats_tests import load_data, perform_t_test, anova_by_group, perform_anova, perform_chi_square
 
 
@@ -83,3 +86,26 @@ def test_page_renders_without_an_upload():
     app = AppTest.from_file("app.py").run()
     assert not app.exception
     assert any("Inferential Statistics Comparison" in title.value for title in app.title)
+
+
+def test_anova_tab_offers_only_numeric_outcomes_and_reports_group_means():
+    csv_text = "group,score,label\nA,10,first\nA,11,second\nB,100,third\nB,101,fourth\n"
+    script = ("import io\n"
+              "from app import render\n"
+              "render(uploaded_file=io.StringIO(" + repr(csv_text) + "))\n")
+    at = AppTest.from_string(script).run()
+    assert not at.exception
+
+    at.selectbox[0].set_value("One-way ANOVA").run()
+    assert not at.exception
+    outcome_options = at.selectbox[2].options
+    assert "score" in outcome_options
+    assert "label" not in outcome_options
+
+    at.selectbox[2].set_value("score").run()
+    assert not at.exception
+    lines = [markdown.value for markdown in at.markdown]
+    group_a = [line for line in lines if "for group A" in line]
+    group_b = [line for line in lines if "for group B" in line]
+    assert group_a and "10.5" in group_a[0]
+    assert group_b and "100.5" in group_b[0]
