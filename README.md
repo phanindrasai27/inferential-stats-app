@@ -7,7 +7,7 @@ test code yourself.
 
 ## Requirements
 
-- Python 3.12, the version the app and its tests were run on, because scipy-1.18 needs 3.12 or newer
+- Python 3.12, the version the app and its tests were run on, because scipy 1.18 needs 3.12 or newer
 
 ## Setup
 
