@@ -7,7 +7,7 @@ test code yourself.
 
 ## Requirements
 
-- Python 3.10, the version the app and its tests were run on
+- Python 3.12, the version the app and its tests were run on, because scipy-1.18 needs 3.12 or newer
 
 ## Setup
 
@@ -44,7 +44,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q
 ```
 
-CI runs the same command on Python 3.10 for pushes to `main` and for pull requests.
+CI runs the same command on Python 3.12 for pushes to `main` and for pull requests.
 
 ## Layout
 
