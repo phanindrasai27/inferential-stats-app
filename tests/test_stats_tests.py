@@ -109,3 +109,17 @@ def test_anova_tab_offers_only_numeric_outcomes_and_reports_group_means():
     group_b = [line for line in lines if "for group B" in line]
     assert group_a and "10.5" in group_a[0]
     assert group_b and "100.5" in group_b[0]
+
+
+def test_anova_tab_says_so_when_no_numeric_column_is_left():
+    csv_text = "group,label\nA,first\nB,second\n"
+    script = ("import io\n"
+              "from app import render\n"
+              "render(uploaded_file=io.StringIO(" + repr(csv_text) + "))\n")
+    at = AppTest.from_string(script).run()
+    assert not at.exception
+
+    at.selectbox[0].set_value("One-way ANOVA").run()
+    assert not at.exception
+    assert len(at.selectbox) == 2
+    assert any("no numeric column" in warning.value for warning in at.warning)
