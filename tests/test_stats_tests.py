@@ -110,6 +110,7 @@ def test_anova_tab_offers_only_numeric_outcomes_and_reports_group_means():
     assert group_a and "10.5" in group_a[0]
     assert group_b and "100.5" in group_b[0]
 
+
 def test_anova_tab_says_so_when_no_numeric_column_is_left():
     csv_text = "group,label\nA,first\nB,second\n"
     script = ("import io\n"
