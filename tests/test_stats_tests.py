@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -83,7 +84,7 @@ def test_anova_by_group_keeps_group_labels_as_text():
 
 
 def test_page_renders_without_an_upload():
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
     assert not app.exception
     assert any("Inferential Statistics Comparison" in title.value for title in app.title)
 
